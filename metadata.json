@@ -1,0 +1,8 @@
+{
+  "name": "EASY NAILS",
+  "description": "Sistema de agendamento para manicures",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"],
+  "y7": [],
+  "Vp": []
+}

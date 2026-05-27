@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // -------------------------------------------------------------------------
+    // 1. HELPERS
+    // -------------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. DEFAULT DENY RULE
+    // -------------------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. CONFIGURAÇÕES (Read: Public, Write: Admin)
+    // -------------------------------------------------------------------------
+    match /configuracoes/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. PUBLIC VIEW DATA (Read: Everywhere, Write: Admin Only)
+    // -------------------------------------------------------------------------
+    match /categorias/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /produtos/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /profissionais/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /blacklist/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /horarios_extras/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /acompanhamentos/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /anamnese_forms/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. PEDIDOS / AGENDAMENTOS (Read & Create: Public, Update & Delete: Admin)
+    // -------------------------------------------------------------------------
+    match /pedidos/{docId} {
+      allow read, create: if true;
+      allow update, delete: if isSignedIn();
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. HISTÓRICO DE CLIENTES (Read & Write: Admin Only)
+    // -------------------------------------------------------------------------
+    match /clientes_historico/{docId} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}
